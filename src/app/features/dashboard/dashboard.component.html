@@ -1,0 +1,8 @@
+ <h2>Dashboard</h2>
+    <p>Welcome, {{ currentUser()?.email }}</p>
+
+    @if (currentUser()?.role === 'admin') {
+      <a routerLink="/admin">Admin panel</a>
+    }
+
+    <button (click)="logout()">Logout</button>
