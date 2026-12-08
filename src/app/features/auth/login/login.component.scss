@@ -1,0 +1,232 @@
+:host {
+  --brand-teal: #80d0c5;
+  --brand-teal-dark: #0e5e5c;
+  --text-heading: #11211f;
+  --text-muted: #55615f;
+  --border-input: #c9d1d0;
+  --error-red: #b42318;
+
+  display: block;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.login-page {
+  display: grid;
+  grid-template-columns: 52.4fr 47.6fr;
+  min-height: calc(100vh - 64px);
+  min-height: calc(100dvh - 64px);
+}
+
+/* ---------- Left brand panel ---------- */
+.brand-panel {
+  display: flex;
+  flex-direction: column;
+  padding: 56px 64px;
+  background-color: var(--brand-teal);
+  color: #ffffff;
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.brand-message {
+  margin-block: auto;
+  max-width: 500px;
+
+  h1 {
+    margin: 0 0 24px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(40px, 4vw, 58px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.5px;
+  }
+
+  p {
+    margin: 0;
+    max-width: 490px;
+    font-size: 18px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.7);
+  }
+}
+
+/* ---------- Right form panel ---------- */
+.form-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+  background-color: #ffffff;
+}
+
+.login-form {
+  width: 100%;
+  max-width: 400px;
+
+  h2 {
+    margin: 0 0 8px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--text-heading);
+  }
+}
+
+.form-subtitle {
+  margin: 0 0 28px;
+  font-size: 16px;
+  color: var(--text-muted);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 22px;
+
+  label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-heading);
+  }
+
+  input {
+    height: 48px;
+    padding: 0 14px;
+    font-family: inherit;
+    font-size: 16px;
+    color: var(--text-heading);
+    background: #ffffff;
+    border: 1px solid var(--border-input);
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+
+    &::placeholder {
+      color: #8a9594;
+    }
+
+    &:focus {
+      border-color: var(--brand-teal-dark);
+      box-shadow: 0 0 0 3px rgba(14, 94, 92, 0.15);
+    }
+
+    &[aria-invalid='true'] {
+      border-color: var(--error-red);
+    }
+  }
+}
+
+.field-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.field-error {
+  font-size: 13px;
+  color: var(--error-red);
+}
+
+.text-link {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--brand-teal-dark);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+  font-size: 15px;
+  color: var(--text-heading);
+  cursor: pointer;
+
+  input {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    accent-color: var(--brand-teal-dark);
+    cursor: pointer;
+  }
+}
+
+.form-error {
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  font-size: 14px;
+  color: var(--error-red);
+  background: #fef3f2;
+  border-radius: 8px;
+}
+
+.submit-button {
+  width: 100%;
+  height: 48px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: var(--brand-teal-dark);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.15s;
+
+  &:hover:not(:disabled) {
+    background-color: #0a4a48;
+  }
+
+  &:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+}
+
+.signup-prompt {
+  margin: 20px 0 0;
+  text-align: center;
+  font-size: 15px;
+  color: var(--text-muted);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .login-page {
+    grid-template-columns: 1fr;
+  }
+
+  .brand-panel {
+    padding: 28px 24px;
+
+    .brand-message {
+      display: none; /* keep just the logo on small screens */
+    }
+  }
+
+  @media (max-width: 599px) {
+    .login-page {
+      min-height: calc(100vh - 56px);
+      min-height: calc(100dvh - 56px);
+    }
+  }
+
+  .form-panel {
+    align-items: flex-start;
+    padding-top: 40px;
+  }
+}

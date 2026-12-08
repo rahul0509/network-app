@@ -1,0 +1,86 @@
+<main class="login-page">
+  <!-- Left: brand panel -->
+  <section class="brand-panel">
+    <div class="brand-logo">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <circle cx="16" cy="5" r="3" fill="#f4b74a" />
+        <path d="M7 21 L16 12 L25 21" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M6 27 H16" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" />
+        <circle cx="5" cy="27" r="3" fill="#ffffff" />
+      </svg>
+      <span>Nexus</span>
+    </div>
+
+    <div class="brand-message">
+      <h1>Build your circle. Sell what you make.</h1>
+      <p>
+        Add members, grow your community and sell products to people who already trust you, all
+        in one place.
+      </p>
+    </div>
+  </section>
+
+  <!-- Right: login form -->
+  <section class="form-panel">
+    <form class="login-form" [formGroup]="loginForm" (ngSubmit)="submitLogin()" novalidate>
+      <h2>Welcome back</h2>
+      <p class="form-subtitle">Log in to manage your members and products.</p>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="you@example.com"
+          autocomplete="email"
+          [attr.aria-invalid]="emailControl.invalid && emailControl.touched"
+        />
+        @if (emailControl.touched && emailControl.invalid) {
+          <span class="field-error">
+            @if (emailControl.hasError('required')) { Email is required }
+            @else { Enter a valid email address }
+          </span>
+        }
+      </div>
+
+      <div class="field">
+        <div class="field-header">
+          <label for="password">Password</label>
+          <a routerLink="/forgot-password" class="text-link">Forgot password?</a>
+        </div>
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          placeholder="Enter your password"
+          autocomplete="current-password"
+          [attr.aria-invalid]="passwordControl.invalid && passwordControl.touched"
+        />
+        @if (passwordControl.touched && passwordControl.invalid) {
+          <span class="field-error">
+            @if (passwordControl.hasError('required')) { Password is required }
+            @else { Password must be at least 5 characters }
+          </span>
+        }
+      </div>
+
+      <label class="checkbox-row">
+        <input type="checkbox" formControlName="keepLoggedIn" />
+        <span>Keep me logged in</span>
+      </label>
+
+      @if (errorMessage()) {
+        <p class="form-error" role="alert">{{ errorMessage() }}</p>
+      }
+
+      <button type="submit" class="submit-button" [disabled]="isLoading()">
+        {{ isLoading() ? 'Logging in...' : 'Log in' }}
+      </button>
+
+      <p class="signup-prompt">
+        New here? <a routerLink="/register" class="text-link">Create an account</a>
+      </p>
+    </form>
+  </section>
+</main>
